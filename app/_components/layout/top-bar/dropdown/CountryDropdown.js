@@ -1,31 +1,25 @@
 "use client";
 import { useDropdownContext } from "@/app/contexts/DropdownContext";
-import Image from "next/image";
 import BaseDropdown from "./Dropdown";
-export default function CountryDropdown({ countries }) {
-  const { country, setCountry } = useDropdownContext();
 
-  const formattedCountries = countries.map((c) => ({
-    key: c.cca2,
-    label: c.name.common,
-    flag: c.flags.svg,
-  }));
+const countries = [
+  { key: "EG", label: "Egypt", flag: "🇪🇬" },
+  { key: "US", label: "United States", flag: "🇺🇸" },
+  { key: "SA", label: "Saudi Arabia", flag: "🇸🇦" },
+];
+
+export default function CountryDropdown() {
+  const { country, setCountry } = useDropdownContext();
 
   return (
     <BaseDropdown
-      items={formattedCountries}
+      items={countries}
       selected={country}
       onSelect={(c) => setCountry(c.key)}
       renderTrigger={(selected) => selected}
       renderItem={(c) => (
         <div className="flex gap-3 items-center">
-          <Image src={c.flag}
-            width={20}
-            height={15}
-            alt={c.label}
-            className="w-5 h-auto"
-            sizes="20px"
-          />
+          <span aria-hidden="true">{c.flag}</span>
           {c.label}
         </div>
       )}
